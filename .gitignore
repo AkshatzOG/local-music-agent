@@ -31,3 +31,4 @@ android/keystore.properties
 # Local desktop packaging environment and generated PyInstaller project
 .build-venv/
 Viora.spec
+mpv/mpv.exe
