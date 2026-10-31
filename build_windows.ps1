@@ -23,6 +23,9 @@ try {
     --add-data "$StageStatic;static" `
     --hidden-import app `
     --hidden-import python_mpv_jsonipc `
+    --hidden-import webview `
+    --hidden-import webview.platforms.edgechromium `
+    --collect-all webview `
     --collect-all yt_dlp `
     launcher.py
   if ($LASTEXITCODE -ne 0) { throw 'PyInstaller failed. See the build output above.' }
@@ -32,7 +35,8 @@ try {
   New-Item -ItemType Directory -Force -Path $RuntimeDir | Out-Null
 
   $MpvSource = $env:MPV_PATH
-  if (-not $MpvSource -or -not (Test-Path -LiteralPath $MpvSource -PathType Leaf)) { $MpvSource = 'C:\mpv\mpv.exe' }
+  if (-not $MpvSource -or -not (Test-Path -LiteralPath $MpvSource -PathType Leaf)) { $MpvSource = Join-Path $ProjectRoot 'mpv\mpv.exe' }
+  if (-not (Test-Path -LiteralPath $MpvSource -PathType Leaf)) { $MpvSource = 'C:\mpv\mpv.exe' }
   if (-not (Test-Path -LiteralPath $MpvSource -PathType Leaf)) {
     $mpvCommand = Get-Command mpv.exe -ErrorAction SilentlyContinue
     if ($mpvCommand) { $MpvSource = $mpvCommand.Source }
@@ -45,11 +49,14 @@ try {
     }
     $MpvDocs = Join-Path $MpvDirectory 'doc'
     if (Test-Path -LiteralPath $MpvDocs -PathType Container) { Copy-Item -LiteralPath $MpvDocs -Destination $RuntimeDir -Recurse -Force }
+    $MpvSupport = Join-Path $MpvDirectory 'mpv'
+    if (Test-Path -LiteralPath $MpvSupport -PathType Container) { Copy-Item -LiteralPath $MpvSupport -Destination $RuntimeDir -Recurse -Force }
     Write-Host "Bundled MPV from $MpvSource"
   } else { Write-Warning 'MPV was not found. The app will need MPV installed on the target PC.' }
 
   $YtdlpSource = $env:YTDLP_PATH
-  if (-not $YtdlpSource -or -not (Test-Path -LiteralPath $YtdlpSource -PathType Leaf)) { $YtdlpSource = 'C:\mpv\yt-dlp.exe' }
+  if (-not $YtdlpSource -or -not (Test-Path -LiteralPath $YtdlpSource -PathType Leaf)) { $YtdlpSource = Join-Path $ProjectRoot 'mpv\yt-dlp.exe' }
+  if (-not (Test-Path -LiteralPath $YtdlpSource -PathType Leaf)) { $YtdlpSource = 'C:\mpv\yt-dlp.exe' }
   if (-not (Test-Path -LiteralPath $YtdlpSource -PathType Leaf)) {
     $ytdlpCommand = Get-Command yt-dlp.exe -ErrorAction SilentlyContinue
     if ($ytdlpCommand) { $YtdlpSource = $ytdlpCommand.Source }

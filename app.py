@@ -29,7 +29,7 @@ from tools.ranker import rank_tracks
 
 
 app = Flask(__name__)
-APP_VERSION = "15.8.4"
+APP_VERSION = "15.10.0-alpha.1"
 app.secret_key = FLASK_SECRET_KEY
 app.config["MAX_CONTENT_LENGTH"] = 100 * 1024 * 1024
 
@@ -221,12 +221,37 @@ def api_charts():
     storefront = str(request.args.get("region", "IN")).upper()
     try:
         force_refresh = request.args.get("refresh", "0").lower() in {"1", "true", "yes"}
-        return jsonify(regional_top_songs(storefront, request.args.get("limit", 100), force_refresh=force_refresh))
+        chart_data = regional_top_songs(storefront, request.args.get("limit", 100), force_refresh=force_refresh)
+        if chart_data.get("results"):
+            # Keep the latest official snapshot on this device so the page has
+            # useful chart data when the feed is temporarily unavailable.
+            get_db().set_setting(f"chart_snapshot_{storefront}", chart_data)
+        elif chart_data.get("offline"):
+            snapshot = get_db().get_setting(f"chart_snapshot_{storefront}")
+            if isinstance(snapshot, dict) and snapshot.get("results"):
+                limit = max(10, min(int(request.args.get("limit", 100)), 100))
+                return jsonify({**snapshot, "results": snapshot["results"][:limit], "stale": True, "offline": True})
+        return jsonify(chart_data)
     except ValueError as exc:
         return jsonify({"error": str(exc), "regions": STOREFRONTS}), 400
     except Exception as exc:
         print("[charts] feed unavailable:", repr(exc))
-        return jsonify({"error": "The chart source is unavailable right now. Try again in a moment."}), 503
+        snapshot = get_db().get_setting(f"chart_snapshot_{storefront}")
+        if isinstance(snapshot, dict) and snapshot.get("results"):
+            try:
+                limit = max(10, min(int(request.args.get("limit", 100)), 100))
+            except (TypeError, ValueError):
+                limit = 100
+            return jsonify({**snapshot, "results": snapshot["results"][:limit], "stale": True, "offline": True})
+        return jsonify({
+            "region": STOREFRONTS.get(storefront, storefront),
+            "storefront": storefront,
+            "results": [],
+            "source_url": f"https://music.apple.com/{storefront.lower()}/charts",
+            "stale": False,
+            "offline": True,
+            "error": "Apple Music charts are temporarily unavailable. Try Refresh later, or open the official chart page.",
+        })
 
 
 @app.route("/api/charts/viora")

@@ -16,4 +16,18 @@ release/
 runtime/
 .build-static-*/
 static/fonts/Surgena-Personal-Use.ttf
-mpv/mpv.exe
+
+# Android Studio / Gradle outputs
+android/.gradle/
+android/local.properties
+android/**/build/
+android/*.apk
+android/*.aab
+android/gradle/wrapper/gradle-wrapper.jar
+android/keystore.properties
+*.jks
+*.keystore
+
+# Local desktop packaging environment and generated PyInstaller project
+.build-venv/
+Viora.spec

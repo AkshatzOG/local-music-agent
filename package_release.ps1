@@ -1,5 +1,5 @@
 param(
-  [string]$OutputPath = (Join-Path $PSScriptRoot 'release\Viora-v15.8.4-source.zip')
+  [string]$OutputPath = (Join-Path $PSScriptRoot 'release\Viora-v15.10.0-alpha.1-source.zip')
 )
 
 $ErrorActionPreference = 'Stop'
@@ -24,12 +24,12 @@ try {
     if (Test-Path -LiteralPath $source -PathType Leaf) { Copy-Item -LiteralPath $source -Destination $StageApp -Force }
   }
 
-  foreach ($folder in @('agent', 'core', 'static', 'templates', 'tools', 'tests', 'docs')) {
+  foreach ($folder in @('agent', 'android', 'core', 'static', 'templates', 'tools', 'tests', 'docs')) {
     $sourceRoot = Join-Path $ProjectRoot $folder
     if (-not (Test-Path -LiteralPath $sourceRoot -PathType Container)) { continue }
     Get-ChildItem -LiteralPath $sourceRoot -Recurse -File | ForEach-Object {
       $relative = $_.FullName.Substring($sourceRoot.Length).TrimStart([System.IO.Path]::DirectorySeparatorChar)
-      if ($relative -match '(^|\\)(__pycache__|venv|\.git|cache|logs)(\\|$)') { return }
+      if ($relative -match '(^|\\)(__pycache__|venv|\.git|cache|logs|build|\.gradle)(\\|$)') { return }
       if ($relative -match '\.(db|sqlite|sqlite3|pyc|log)$') { return }
       if ($relative -match '(^|\\)Surgena-Personal-Use\.ttf$') { return }
       $destination = Join-Path (Join-Path $StageApp $folder) $relative

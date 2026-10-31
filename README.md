@@ -2,87 +2,103 @@
 
 **Find your next feeling.**
 
-Viora is a local-first music discovery and listening app. It brings together personalized discovery, search, a persistent library, playlists, optional offline listening, regional charts, and a music assistant grounded in your listening data.
+Viora is a local-first music discovery and listening app. It combines a taste-shaped home, search, playlists, queue, personal charts, offline files, and a retrieval-grounded music assistant. The Windows app runs its Python service on your PC; personal library data stays in a local SQLite database.
 
 ![Viora home screen](docs/images/viora-home.png)
 
-## What Viora includes
+## Platform status
 
-- **A home shaped by your taste.** First-run setup collects favorite artists, genres, languages, moods, and discovery preference. You can revisit it in Settings.
-- **Music discovery.** Browse artist and creator results, community uploads, similar tracks, mood shelves, and Continue Listening. Likely official sources are ranked before community uploads using available metadata signals; the labels are not a guarantee of rights or ownership.
-- **Charts.** Browse the official Apple Music regional Top 50 and Top 100 feed, open official YouTube Music weekly and daily charts and Spotify Charts, and choose up to 12 cards. Viora also builds on-device most-played and favorites charts from this user's own library. Genre, mood, language, and activity cards are clearly labeled Viora discovery mixes, not measured rankings.
-- **A working queue.** See the current track and upcoming songs together. Play a queued song, remove it, shuffle, save the queue as a playlist, or clear upcoming tracks. Queue and player state update while you listen.
-- **Playlists and imports.** Create, rename, reorder, shuffle, and play Viora playlists. Import CSV, M3U/M3U8, JSON, or text track lists, or paste copied song names. Viora matches tracks in the background and reports unmatched songs.
-- **Saved service playlists.** Keep playlist links or iframe embeds from Spotify, Apple Music, YouTube Music, Amazon Music, Tidal, Deezer, and SoundCloud in a permanent, editable section on the Playlists page. Open supported players in Viora's full-screen playlist view; its Now Playing area shows the playlist name and provider logo. Spotify and YouTube playback state is reflected automatically; other providers offer a manual listening-status control when their embeds do not expose playback events.
-- **Local library and offline playback.** Download tracks where you have permission, browse local files, detect missing files, and use Auto, Online, or Offline playback modes.
-- **Personal recommendations.** Viora ranks real local or searched tracks using taste, favorites, history, recency, and novelty signals. It does not invent song titles or send listening data to a hosted AI model.
-- **A retrieval-grounded music agent.** Ask Viora to find, play, queue, save, or recommend music, or to summarize your local listening context. The assistant uses local intent handling and retrieval; it is not a hosted generative model.
-- **A responsive listening space.** Use Viora in desktop or mobile browsers, install it as a PWA on supported browsers, and use Space, Left Arrow, and Right Arrow for playback controls. Animated background color waves respond to playback and can be turned off in Settings.
-- **Persistent personal data.** SQLite stores library metadata, playlists, favorites, history, taste, recent searches, settings, and agent conversation. Use Settings to back up or restore the database.
-- **A full Now Playing view.** Expand the current song, use playback controls, and stop the active track while keeping the upcoming queue. Idle screens include a prompt instead of a blank player.
+| Platform | Current state | What to use |
+| --- | --- | --- |
+| Windows desktop | Packaged desktop build available as a ZIP release asset. Uses the local Python engine, MPV and yt-dlp. | `Viora-Windows-desktop-alpha.zip` |
+| Windows browser | Supported for development and troubleshooting. | Run the local app and open `http://127.0.0.1:8888`. |
+| Mobile browser | Responsive UI can be checked from a phone on the same Wi-Fi as the PC. In this setup the PC still runs Viora and stores its data. | Follow **Check the mobile layout** below. |
+| Android native | Early Kotlin/Compose source alpha for local audio playback. It is not feature-complete and no installable APK is included yet. | `android/` source project; Android Studio and Android SDK required. |
 
-## Download Viora
+The native Android alpha is a separate app implementation. It does not connect to the Windows database, so PC-to-phone sync and migration are not available.
 
-Viora is distributed in two parts because GitHub does not accept an individual file larger than 100 MB:
+## Features
 
-- **Full Windows bundle:** use the Viora ZIP shared in the [Viora Telegram community](https://t.me/+A-WF1i2q7aJhMzQ9). It includes `mpv.exe` with the Viora files, so you do not need to upload the large MPV executable to GitHub.
-- **GitHub project:** download the source ZIP from GitHub for the latest project files. The GitHub source archive does not include MPV or other large third-party runtime executables; get the matching MPV runtime bundle from Telegram or install MPV separately.
+- **Taste onboarding:** choose artists, genres, languages, moods, and a familiar-to-explorer preference. Change the profile later in Settings.
+- **Discovery home:** personalized mixes, artist and creator picks, community discoveries, similar tracks, Continue Listening, and downloaded music.
+- **Search and playback:** search local downloads and online music results; queue tracks, play next, skip, and manage the active queue. Online playback uses MPV and yt-dlp.
+- **Source ordering:** artist/label/creator-looking results are shown before community uploads based on local metadata signals. This is a heuristic, not a verification of ownership or rights.
+- **Charts:** Apple Music regional Top 50 and Top 100 feeds; links to official YouTube Music weekly/daily charts and Spotify Charts; personal most-played and favorites charts from this device; and clearly labeled Viora discovery mixes. Pick 3–12 cards. Apple chart snapshots are saved locally after a successful fetch and can be shown if the feed later goes offline.
+- **Playlists:** create, rename, reorder, shuffle, play, and delete playlists; add or remove tracks; save the queue; build a playlist from CSV, M3U/M3U8, JSON, or pasted song names.
+- **External playlist links:** save, rename, edit, and delete links or iframe embed codes from Spotify, Apple Music, YouTube Music, Amazon Music, Tidal, Deezer, and SoundCloud. Supported embeds open in Viora; other providers open their own app or site. Viora cannot read private provider libraries or extract cross-origin embed track lists.
+- **Offline library:** browse downloaded or local files, detect missing files, choose storage, and set Auto, Online, or Offline playback.
+- **Personal data:** local SQLite stores history, favorites, playlists, taste, search history, settings, assistant conversation, and library metadata. Use Settings to back up or restore the database. Audio files are separate and need their own copy.
+- **Viora Agent:** local intent handling and retrieval grounded in your library and listening context. It does not use a hosted generative AI service and does not invent playable tracks.
+- **Appearance and controls:** dark/light themes, color choices, optional animated audio-reactive background, reduced motion, fullscreen Now Playing, keyboard shortcuts, and Viora/Spotify-inspired/YouTube Music-inspired/Apple Music-inspired layouts.
 
-Use the Viora release post in Telegram for the full bundle and check its version against the GitHub release before combining files. Do not extract one release over a different version.
+## Download Viora for Windows
 
-## Quick start on Windows
+Get **`Viora-Windows-desktop-v15.10.0-alpha.1.zip`** from the project's GitHub **Releases** page when it is published. Extract the ZIP to a normal folder and start `Viora.exe`. The desktop bundle includes the application and its MPV/yt-dlp runtime files; keep the `runtime` folder beside `Viora.exe`. WebView2 Runtime is used for the native window. If it cannot start, Viora can fall back to the browser.
 
-Requirements:
+Do not commit `mpv.exe` or the complete app ZIP into the Git repository. GitHub rejects individual repository files over 100 MiB, while each GitHub Release asset can be up to 2 GiB. Put the Windows ZIP (and, when ready, an Android APK) on the Releases page. Telegram can mirror the same release package if you choose. See [GitHub's repository limits](https://docs.github.com/en/repositories/creating-and-managing-repositories/repository-limits) and [release asset limits](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases).
+
+The project source ZIP from GitHub is for developers and does not contain MPV, yt-dlp, databases, downloads, or other runtime data. It is not the ready-to-run Windows app bundle.
+
+## Run from source on Windows
+
+### Requirements
 
 - Windows 10 or 11
 - Python 3.10 or newer
-- MPV and yt-dlp for online playback. MPV is included in the full Telegram bundle; GitHub source downloads do not include it.
-- Internet access for online search, streaming, provider previews, and chart refreshes
+- MPV and yt-dlp for online streaming and downloads
+- Internet connection for online search, chart refresh, artist images, and provider embeds
 
-1. Download and extract the full Viora ZIP from the official Telegram release post, or download the source ZIP from GitHub and obtain MPV separately as described above. Extract Viora to a folder you can write to.
-2. Install Python dependencies with **python -m pip install -r requirements.txt**.
-3. If using the full bundle, keep the included MPV files together in its `runtime` folder and set `MPV_PATH` in `.env` to the full path of that `mpv.exe`. If using the GitHub source ZIP, install MPV or extract it to `C:\mpv\mpv.exe`. Viora launches the configured executable directly, so MPV does not need to be added to PATH. For online playback, yt-dlp is also required; set `YTDLP_PATH` in `.env` if it is not at `C:\mpv\yt-dlp.exe`.
-4. Start Viora with START_VIORA.bat or START_VIORA.vbs.
-5. Open http://127.0.0.1:8888 in your browser.
-6. In Settings, choose Install Viora or Add to Home Screen where your browser supports it.
+### Setup
 
-Viora binds to the local device by default. It does not require Ollama. The GitHub source code does not include MPV or yt-dlp media executables; the full Telegram bundle includes MPV, and the release post should state whether yt-dlp is bundled too.
+1. Download and extract the project source ZIP, or clone the repository.
+2. Install Python dependencies: `python -m pip install -r requirements.txt`.
+3. Install MPV and yt-dlp, or place them under `C:\mpv\`. If they are elsewhere, set `MPV_PATH` and `YTDLP_PATH` in `.env` to their full executable paths. Copy `.env.example` to `.env` first if you need custom settings.
+4. Start with `START_VIORA.bat` (or `START_VIORA.vbs`).
+5. Open `http://127.0.0.1:8888` in a browser.
 
-### Build a Windows app folder
+Viora does not require Ollama. Do not share `.env` or your local database; the release package excludes both.
 
-On a Windows build computer, install the packages in requirements-build.txt and run build_windows.ps1 in PowerShell. The script creates dist/Viora. It copies MPV and yt-dlp into the app when those executables are available on the build computer; otherwise they must be installed on the target device. Keep the third-party license and notice files with redistributed binaries. The build is an app folder, not a signed installer.
+### Build the Windows desktop app
 
-The source ZIP can be recreated on Windows with package_release.ps1. The release process excludes .env, virtual environments, Git data, databases, downloads, logs, cache files, third-party runtime executables, and the personal-use Surgena font.
+Install dependencies from `requirements-build.txt`, then run `build_windows.ps1` in PowerShell. PyInstaller writes the app folder to `dist/Viora`. MPV and yt-dlp are bundled from the project `mpv/` folder, `C:\mpv\`, or the configured executable paths when present on the build computer. Create a clean source archive with `package_release.ps1`; publish the packaged Windows ZIP separately as a GitHub Release asset.
 
-## Save playlists from other services
+The Windows build is a portable app folder/ZIP, not a signed installer. Keep MPV's applicable license and notices with any redistributed runtime bundle.
 
-Open **Playlists → Saved service playlists** and paste a playlist sharing link or its official iframe embed code. Optionally give it a name, open the in-app player, and save it. Saved links stay in Viora's local library and can be renamed, edited, deleted, opened full screen where embedding is supported, or opened in the original service. The database backup includes these saved links.
+## Check the mobile layout from your phone
 
-Viora recognizes Spotify, Apple Music, YouTube/YouTube Music, Amazon Music, Tidal, Deezer, and SoundCloud playlist links. Spotify, Apple Music, and YouTube offer supported player embeds; Amazon Music and other providers are saved as links and open in their own app or website. Spotify and YouTube expose playback-state events that Viora can reflect. For services that do not share those events, use the manual listening-status control. A provider may restrict playback by region, account, subscription, or browser settings.
+This checks the responsive web interface while Viora continues running on your PC; it does not install the native Android app or move playback and data onto the phone.
 
-Viora does not sign into these services, read private account libraries, or extract track lists from cross-origin embed players. To make a native Viora playlist, import a CSV, M3U/M3U8, JSON, or text track list, or paste copied song names. This needs no developer key or service password.
+1. Connect the PC and phone to the same trusted Wi-Fi network.
+2. In PowerShell, from Viora's project folder, run `$env:HOST = '0.0.0.0'; python app.py`.
+3. On Windows, allow Python/Viora through the firewall for **Private networks only** if Windows asks.
+4. Run `ipconfig` on the PC and note the IPv4 address for the active Wi-Fi adapter (often `192.168.x.x`).
+5. On the phone, open `http://PC-IP:8888` in Chrome or Safari, replacing `PC-IP` with that address. For example: `http://192.168.1.20:8888`.
+6. Check Home, Search, Charts, Playlists, Queue, and the Now Playing controls in portrait and landscape.
+7. Stop the server with Ctrl+C. When done testing, return to the default loopback setting (`HOST=127.0.0.1`) for normal use.
 
-## Mobile and Android
+The phone is accessing the PC over the local network in this check. Use a trusted private Wi-Fi only, do not port-forward Viora to the public internet, and do not enter secrets into an exposed local service. A browser generally requires HTTPS to install a PWA from a network IP; the plain-HTTP LAN check is for responsive testing.
 
-The interface is responsive and the web app can be installed from supported mobile browsers as a PWA. A native Android APK is not included. An APK release would require an owned HTTPS domain, Android build and signing tools, Digital Asset Links for a Trusted Web Activity, and separate device testing. The current mobile experience remains a browser-based app.
+## Android native alpha
 
-## Move or back up your data
+The Android source in `android/` is an early, on-device music-player foundation. It includes Compose screens, local audio discovery through MediaStore, a SQLite catalog schema, and background playback through Android Media3. It does not yet include the Windows app's charts, online search, Viora Agent, provider playlist import, backup/restore, or complete interface-style switcher.
 
-Use Settings → Move or protect your library to download a Viora database backup, then restore it in another Viora installation. The database backup includes profile, playlists, library metadata, favorites, listening history, recent searches, settings, and agent conversation. Audio files are stored separately; copy the offline downloads folder separately and update its location in Settings if needed.
+There is **no APK to download in this project package yet**. To build the source, install JDK 17, Gradle 8.13, Android SDK Platform 36, and Build Tools. The source archive does not currently include Gradle wrapper scripts/JAR, so configure Android Studio to use local Gradle 8.13 or run `android/build-apk.ps1` after Gradle is available on `PATH`. Install the generated debug APK on an Android 8+ device for evaluation. That debug build is for testing and is not a signed public release. Publish an APK as a GitHub Release asset only after it has been built and tested on a device.
 
-Source and packaged builds use the same per-user data location by default: %LOCALAPPDATA%\Viora on Windows. This keeps the profile consistent across source runs, browser installs, and the packaged Windows app on the same PC.
+## Charts and feed behavior
 
-## Privacy and service notes
+Apple Music's public regional most-played feed powers Viora Top 50/100 and refreshes from Apple when online. The first successful fetch is cached in the local database so Viora can show that last snapshot during a temporary outage. YouTube Music weekly/daily and Spotify charts open their official chart pages; Viora does not scrape their private or account-specific data. “Your most played” and “Your favorites” are calculated from this device only. Genre and mood cards are search-based mixes, not measured platform rankings. Chart data is not bundled into a new installation.
 
-- Personal Viora data stays in the local database on the device running Viora. Online search, streaming, chart refresh, artist image lookup, and provider embeds contact their respective services when used.
-- Artist starter images are retrieved from Wikipedia page thumbnails when online. Image rights vary by source, and available images link to their reference pages.
-- Apple Music regional chart data is a daily official most-played feed and links back to Apple Music. YouTube Music Weekly Top Songs and Daily Top Music Videos and Spotify Charts open at their official chart pages. Viora does not scrape their private or account-specific data.
-- Viora's own most-played and favorites charts are calculated from this device's SQLite library; they are personal charts, not a combined or public Viora ranking. Genre and mood mixes are search-based discoveries, not chart counts.
-- YouTube source classification is a local metadata heuristic. Check a result's channel and rights before saving or downloading it.
-- Only download music when you have the rights and permission to do so, and follow each source service's terms.
-- The supplied Surgena font is marked Personal Use Only and is excluded from releases.
+## Data, privacy, and troubleshooting
 
-## Keyboard shortcuts
+- By default Viora saves its database and downloads under `%LOCALAPPDATA%\Viora` on Windows. Browser, source, and packaged desktop runs on that PC use the same data location.
+- Online search and streaming, Apple chart refresh, artist image lookup, and provider embeds contact their respective services when used. Local listening history and taste are not uploaded by Viora.
+- If a chart feed is unavailable, use the page's refresh control later, open the linked official chart, or view a locally built Viora chart. Network-based charts need internet.
+- If charts appear stale after updating, close Viora fully and restart it. The updated service worker refreshes shell assets; a browser may need one reload after the app update.
+- If MPV does not start, make sure `runtime/mpv.exe` is beside `Viora.exe` in the desktop package, or set `MPV_PATH` for a source run. Online YouTube playback also needs yt-dlp.
+- Use Settings to back up the SQLite database before moving to another PC. Copy downloaded audio separately; the database backup does not include music files.
+- Only download music when you have the rights and permission to do so, and follow each provider's terms.
+
+### Keyboard shortcuts
 
 | Key | Action |
 | --- | --- |
@@ -94,10 +110,11 @@ Shortcuts pause while a text field, button, or other interactive control has foc
 
 ## Project files
 
-- README.md — product and setup guide
-- ROADMAP.md — implemented work and remaining platform tasks
-- RELEASE_NOTES.md — current release summary
-- SECURITY.md — local service security notes
-- LICENSE — MIT License for the project code
+- `README.md` — setup, platform status, privacy, and release guide
+- `ROADMAP.md` — implemented work and remaining platform tasks
+- `RELEASE_NOTES.md` — version notes
+- `SECURITY.md` — local service security notes
+- `LICENSE` — MIT License for Viora project code
+- `android/` — native Android alpha source
 
-Viora is an independent project and is not affiliated with Spotify, Apple Music, YouTube, or MPV.
+Viora is an independent project and is not affiliated with Spotify, Apple Music, YouTube, Amazon Music, or MPV. Provider names are used only to identify supported services and interface-inspired layouts.

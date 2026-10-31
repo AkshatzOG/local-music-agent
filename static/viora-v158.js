@@ -44,7 +44,7 @@
 
   var style = document.createElement('link');
   style.rel = 'stylesheet';
-  style.href = '/static/viora-v158.css';
+  style.href = '/static/viora-v158.css?v=15.10.0-alpha.1';
   document.head.appendChild(style);
 
   var savedExternalPlaylists = [];
@@ -139,22 +139,29 @@
     var controls = '<div class="chart-controls"><label for="chartRegion">Region</label><select id="chartRegion" class="sort-select" onchange="loadCharts(this.value,state.chartCategory)">' + regionOptions + '</select><button class="icon-btn" onclick="loadCharts($(\'chartRegion\').value,state.chartCategory,true)" title="Refresh official feed" aria-label="Refresh charts">↻</button></div>';
     page.innerHTML = '<h1 class="page-title">Charts</h1><p class="page-sub">Official chart sources first. Viora’s listening charts use only this device’s play history; discovery mixes are clearly labeled.</p>' + controls + renderChartCards(region, selected) + '<div id="chartResults"><div class="empty">Loading ' + esc(entry.title) + '…</div></div>';
     var results = $('chartResults');
+    function requestFailed(message) {
+      results.innerHTML = '<div class="empty chart-load-error">' + esc(message || 'Charts could not be loaded right now.') + ' <button class="text-button" onclick="loadCharts(\'' + region + '\',\'' + selected + '\',true)">Try again</button></div>';
+    }
     if (entry.kind === 'external') { results.innerHTML = officialChartPanel(entry, regionName); return; }
     var data, rows = [], source = '';
     if (entry.kind === 'apple' || entry.kind === 'apple100') {
       data = await api('/api/charts?region=' + encodeURIComponent(region) + '&limit=100' + (forceRefresh ? '&refresh=1' : ''));
-      if (!data) return;
-      if (data.error) { results.innerHTML = '<div class="empty">' + esc(data.error) + '</div>'; return; }
+      if (!data) { requestFailed('The chart service did not respond.'); return; }
+      if (data.error && !(data.results || []).length) {
+        results.innerHTML = '<div class="empty chart-load-error">' + esc(data.error) + ' <a href="https://music.apple.com/' + encodeURIComponent(region.toLowerCase()) + '/charts" target="_blank" rel="noopener noreferrer">Open Apple Music charts ↗</a> <button class="text-button" onclick="loadCharts(\'' + region + '\',\'' + selected + '\',true)">Refresh</button></div>';
+        return;
+      }
       rows = (data.results || []).slice(0, entry.kind === 'apple' ? 50 : 100);
       source = 'Apple Music · official regional most-played feed';
     } else if (entry.kind === 'local') {
       data = await api('/api/charts/viora?kind=' + encodeURIComponent(entry.localKind));
-      if (!data) return;
+      if (!data) { requestFailed('Your on-device chart could not be read.'); return; }
       rows = data.results || [];
       source = data.source || 'Viora · this device only';
     } else {
       data = await api('/api/chart-mix?category=' + encodeURIComponent(entry.id) + '&region=' + encodeURIComponent(region));
-      if (!data) return;
+      if (!data) { requestFailed('This discovery mix could not be loaded.'); return; }
+      if (data.error) { requestFailed(data.error); return; }
       rows = data.results || [];
       source = data.source || 'Viora discovery mix';
     }

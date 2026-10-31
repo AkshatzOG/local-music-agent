@@ -1,4 +1,4 @@
-const CACHE = 'viora-shell-v15.8.4';
+const CACHE = 'viora-shell-v15.10.0-alpha.1';
 const SHELL = ['/', '/static/favicon.svg', '/static/viora-logo.svg', '/static/viora-agent-mark.svg', '/static/viora-chart-art.png', '/static/viora-chart-art-v2.png', '/static/viora-v156.css', '/static/viora-v156.js', '/static/viora-v157.js', '/static/viora-v157.css', '/static/viora-v158.js', '/static/viora-v158.css', '/static/fonts/QurovaDEMO-Bold.otf', '/static/manifest.webmanifest'];
 
 self.addEventListener('install', event => {
@@ -21,9 +21,12 @@ self.addEventListener('fetch', event => {
     return;
   }
   if (url.pathname.startsWith('/static/')) {
-    event.respondWith(caches.match(request).then(cached => cached || fetch(request).then(response => {
+    // Prefer the app's current local files so localhost and desktop updates do
+    // not get pinned to old JS by a prior service-worker cache. Keep a cache
+    // fallback for an installed PWA that is genuinely offline.
+    event.respondWith(fetch(request).then(response => {
       if (response.ok) caches.open(CACHE).then(cache => cache.put(request, response.clone()));
       return response;
-    })));
+    }).catch(async () => (await caches.match(request, {ignoreSearch: true})) || Response.error()));
   }
 });

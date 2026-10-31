@@ -1,3 +1,20 @@
+# Viora 15.10.0-alpha.1 — native app foundations
+
+- Packaged Windows launcher now opens the local app in a WebView2 desktop window, with browser fallback.
+- Fixed chart asset staleness by versioning frontend assets and refreshing cached shell files; chart request failures now show recovery actions instead of an indefinite loading state.
+- Save the last successful Apple regional chart snapshot in the local database and display it during a later feed outage.
+- Built a Windows desktop ZIP with MPV and yt-dlp runtime files from the supplied bundle.
+- Started a native Android Compose app with on-device audio scanning, a local SQLite schema, and Media3 foreground playback.
+- Added an Android debug APK build script and platform setup notes; packaged its source separately for evaluation.
+- Android feature parity and device playback remain unverified; there is no installable Android APK in this release.
+- Rewrote the README with desktop download, LAN mobile layout-check, Android alpha, and GitHub asset-size guidance.
+
+# Viora 15.9.1
+
+- Replaced cosmetic spacing presets with a music app switcher: Viora default, Spotify-inspired, YouTube Music-inspired, and Apple Music-inspired layouts.
+- Added an always-visible header switcher, visual Settings previews, distinct Home/Discover/Search/Playlist/Offline Library composition, mode-specific navigation labels/order, and touch-scroll navigation on small screens. Presets now change Home, Discover, Search, Playlist, and Library presentations, plus navigation and player chrome; they change content width, navigation, accent color, artwork/card treatment, and player presentation while sharing Viora library and playback.
+- Native mobile/desktop apps and noninterrupting ad support remain future roadmap work.
+
 # Viora 15.8.4
 
 ## Provider playlist player and native playback fix

@@ -1,6 +1,34 @@
 # Viora roadmap and release checklist
 
-Status is based on the source code in this release. Items marked “needs device verification” exist in source but are not certified across all Windows, Android, and browser configurations.
+Status is based on the source code. A Windows desktop alpha bundle was produced; Android remains source-only because this environment has no JDK/Android SDK and no APK has been built or device-verified.
+
+## v15.10.0-alpha.1 — desktop and Android foundations
+
+- [x] Windows packaged launcher now runs the local Flask engine inside a WebView2 desktop window, with browser fallback.
+- [x] Added a native Kotlin/Compose Android project, on-device audio discovery, SQLite data schema, and Media3 background playback service.
+- [x] Added Android debug build instructions and script.
+- [x] Build a Windows desktop ZIP with MPV and yt-dlp runtime files; clean-machine install and playback verification remain pending.
+- [x] Fix chart asset cache versioning, network-first static refresh, durable Apple chart snapshots, and chart-load error recovery.
+- [x] Document LAN-based mobile layout checks; the phone test still runs the server and stores data on the PC.
+- [ ] Build the Android debug APK on a machine with JDK, Gradle, and Android SDK; verify playback and app lifecycle on-device.
+- [ ] Port full Viora search, recommendations, Agent, charts, playlists/import, data backup, and interface switcher parity to Android.
+- [ ] Add explicit opt-in library/data migration between desktop and phone.
+- [ ] Add production signing, app icons, accessibility QA, and release packaging.
+
+## v15.9.1 — interface app switcher
+
+- [x] Added Viora default plus Spotify-inspired, YouTube Music-inspired, and Apple Music-inspired interface presets in Settings, with visual previews and a header quick switcher.
+- [x] Added an always-available header switcher, distinct Home ordering, and mode-specific navigation labels/order for Viora, Spotify-inspired, YouTube Music-inspired, and Apple Music-inspired experiences.
+- [x] Presets change navigation density/order, Home and Discover shelf order, playlist/library/search framing, artwork/card treatment, content width, accent colors, and player presentation while sharing Viora library and playback logic. Mobile navigation is horizontally scrollable and touch-sized.
+- [x] Added preset-specific Home, Discover, Search, Playlist, and Offline Library composition while preserving all feature actions.
+- [ ] Validate layouts, keyboard access, and touch targets with user/device testing.
+- [x] Windows desktop wrapper opens the local Viora engine in a native WebView2 window (fallback browser if WebView2 fails).
+- [ ] Build and verify the Windows app folder on a clean Windows machine, including WebView2, MPV, and yt-dlp.
+- [~] Native Android alpha foundation: Compose shell, local MediaStore library, SQLite schema, and Media3 playback service. Build/device validation and feature parity remain outstanding.
+- [ ] Port Agent, online discovery, charts, playlist import/providers, backup/restore, and all four app switcher layouts to Android with on-device storage and playback.
+- [ ] Optional, clearly labeled non-audio ad placements on discovery surfaces; never interrupt playback. Ads are not included in the current desktop or Android builds.
+- [ ] Privacy controls and ad disclosure before any ad integration.
+- [ ] Ads, if enabled later, are limited to labeled visual placements on discovery surfaces; no audio ads, interruptions, or playback-triggered interstitials. Include a user setting to disable personalized ads.
 
 ## v15.8.4 — service playlist player and MPV startup
 

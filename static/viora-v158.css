@@ -61,3 +61,77 @@
 :root[data-reduced-motion="true"] .ambient:before,:root[data-reduced-motion="true"] .ambient:after,:root[data-reduced-motion="true"] .beat,:root[data-reduced-motion="true"] .fullscreen-player:before,:root[data-reduced-motion="true"] .fullscreen-player:after{animation:none!important;transition:none!important}
 .v158-manual-state{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:10px}.v158-manual-state button{padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.06);color:var(--text);font-size:10px;cursor:pointer}.v158-manual-state button[hidden]{display:none}
 :root[data-theme="light"] .v158-player-overlay{background:radial-gradient(ellipse at 15% 10%,rgba(255,155,104,.24),transparent 42%),radial-gradient(ellipse at 88% 86%,rgba(255,106,167,.19),transparent 44%),rgba(255,249,247,.97)}:root[data-theme="light"] .v158-manual-state button{background:rgba(20,20,30,.045)}
+
+/* App switcher: distinct familiar layouts; Viora keeps one shared player and data model. */
+:root[data-ui-style="spotify"]{--accent:#1ed760;--accent2:#1ed760}
+:root[data-ui-style="spotify"] .layout{grid-template-columns:250px minmax(0,1fr) 330px;gap:8px;padding:8px}
+:root[data-ui-style="spotify"] .sidebar,:root[data-ui-style="spotify"] .rightbar{border:0;background:#101010;border-radius:14px}
+:root[data-ui-style="spotify"] .main{background:#121212;border-radius:14px;padding:30px 26px 130px}
+:root[data-ui-style="spotify"] .nav button{border-radius:8px;font-weight:650}
+:root[data-ui-style="spotify"] .nav button.active{background:#252525;color:#fff}
+:root[data-ui-style="spotify"] .music-card{background:#181818;border:0;border-radius:8px;padding:12px}
+:root[data-ui-style="spotify"] .music-card:hover{background:#282828;transform:translateY(-3px)}
+:root[data-ui-style="spotify"] .music-card .cover{border-radius:5px}
+:root[data-ui-style="spotify"] .hero{border-radius:12px}
+:root[data-ui-style="youtube"]{--accent:#ff0033;--accent2:#ff4d6d}
+:root[data-ui-style="youtube"] .topbar-in{max-width:1600px}
+:root[data-ui-style="youtube"] .layout{max-width:1600px;grid-template-columns:205px minmax(0,1fr) 340px}
+:root[data-ui-style="youtube"] .sidebar{border:0}
+:root[data-ui-style="youtube"] .nav button{border-radius:999px}
+:root[data-ui-style="youtube"] .nav button.active{background:rgba(255,255,255,.13)}
+:root[data-ui-style="youtube"] .hero{min-height:290px;border-radius:22px;background:linear-gradient(120deg,rgba(255,0,51,.17),rgba(255,255,255,.025))}
+:root[data-ui-style="youtube"] .hero-grid{grid-template-columns:1fr}
+:root[data-ui-style="youtube"] .music-card{border-radius:17px;background:rgba(255,255,255,.045)}
+:root[data-ui-style="youtube"] .music-card .cover{border-radius:13px}
+:root[data-ui-style="apple"]{--accent:#fa233b;--accent2:#fa6875}
+:root[data-ui-style="apple"] .layout{grid-template-columns:205px minmax(0,1fr);max-width:1540px}
+:root[data-ui-style="apple"] .rightbar{display:none}
+:root[data-ui-style="apple"] .main{padding:34px 38px 130px}
+:root[data-ui-style="apple"] .page-title,:root[data-ui-style="apple"] .section-head h2{letter-spacing:-.045em}
+:root[data-ui-style="apple"] .hero{min-height:285px;border-radius:24px;background:linear-gradient(125deg,rgba(250,35,59,.18),rgba(255,255,255,.025))}
+:root[data-ui-style="apple"] .music-card{border-radius:15px;padding:12px;background:rgba(255,255,255,.035)}
+:root[data-ui-style="apple"] .music-card .cover{border-radius:11px}
+:root[data-ui-style="apple"] .cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+:root[data-ui-style="apple"] .now-card{display:none}
+@media(max-width:1180px){:root[data-ui-style="spotify"] .layout,:root[data-ui-style="youtube"] .layout{grid-template-columns:190px minmax(0,1fr)}:root[data-ui-style="spotify"] .rightbar,:root[data-ui-style="youtube"] .rightbar{display:none}}
+@media(max-width:850px){:root[data-ui-style="spotify"] .layout,:root[data-ui-style="youtube"] .layout,:root[data-ui-style="apple"] .layout{display:block;padding:0}:root[data-ui-style="spotify"] .main,:root[data-ui-style="youtube"] .main,:root[data-ui-style="apple"] .main{padding:20px 14px 125px;border-radius:0}:root[data-ui-style="apple"] .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){:root[data-ui-style="youtube"] .hero-grid,:root[data-ui-style="apple"] .hero-grid{grid-template-columns:1fr}}
+
+/* Always-available switcher and mode-specific interaction details. */
+.top-switcher-label{font-size:10px;color:var(--muted);white-space:nowrap}.top-interface-switcher{max-width:175px;min-width:130px;padding:8px 26px 8px 10px;border-radius:10px;background-color:var(--panel);color:var(--text);border:1px solid var(--line);font-size:11px}
+:root[data-ui-style="spotify"] .bottom-player{background:rgba(18,18,18,.96)}
+:root[data-ui-style="spotify"] .bottom-controls .big{background:#1ed760;color:#071109;border-radius:50%}
+:root[data-ui-style="youtube"] .bottom-controls .big{background:#ff0033;color:#fff;border-radius:50%}
+:root[data-ui-style="apple"] .bottom-player{background:rgba(12,12,14,.96)}
+:root[data-ui-style="apple"] .bottom-controls .big{background:#fa233b;color:#fff;border-radius:50%}
+@media(max-width:850px){.top-switcher-label{display:none}.top-interface-switcher{max-width:145px;min-width:110px;font-size:10px;padding:7px 20px 7px 8px}}
+@media(max-width:560px){.top-interface-switcher{position:absolute;right:12px;top:12px;max-width:132px}.brand{padding-right:140px}.brand h1{font-size:14px}}
+
+/* Touch-friendly app navigation across the mobile layouts. */
+@media(max-width:850px){.sidebar{position:sticky;top:68px;z-index:20;background:var(--bg);padding:7px 10px;border-bottom:1px solid var(--line)}.sidebar .nav{display:flex;grid-template-columns:none;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding-bottom:2px}.sidebar .nav::-webkit-scrollbar{display:none}.sidebar .nav button{flex:0 0 auto;min-width:70px;padding:9px 11px}.sidebar .nav button span{white-space:nowrap}:root[data-ui-style="spotify"] .sidebar{background:#101010}:root[data-ui-style="youtube"] .sidebar{background:var(--bg)}:root[data-ui-style="apple"] .sidebar{background:var(--bg)}}
+:root[data-ui-style="spotify"] .section-head h2{font-size:18px}:root[data-ui-style="youtube"] .chip{border-radius:9px}:root[data-ui-style="apple"] .section-head{margin-bottom:17px}
+
+/* Playlist pages keep every management action while adopting the selected layout. */
+.playlist-subheading{margin:22px 0 12px;font-size:17px}.playlist-management{margin-top:18px}
+.playlist-mode-spotify .playlist-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.playlist-mode-spotify .playlist-tile{padding:10px;border-radius:9px;background:#181818}
+.playlist-mode-youtube .playlist-grid{display:flex;overflow-x:auto;gap:12px;padding:3px 2px 15px;scroll-snap-type:x proximity}.playlist-mode-youtube .playlist-tile{flex:0 0 190px;scroll-snap-align:start}
+.playlist-mode-apple .playlist-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.playlist-mode-apple .playlist-tile{background:transparent}.playlist-mode-apple .playlist-art{border-radius:14px;box-shadow:0 12px 28px rgba(0,0,0,.2)}
+.playlist-mode-spotify .playlist-mode-hero{display:none}
+@media(max-width:850px){.playlist-mode-spotify .playlist-grid,.playlist-mode-apple .playlist-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.playlist-mode-youtube .playlist-tile{flex-basis:155px}}
+
+/* Mode-specific pages, queues, and playback chrome. */
+:root[data-ui-style="spotify"] .search-page .section,:root[data-ui-style="spotify"] .library-page .list{background:rgba(255,255,255,.025);border-radius:12px;padding:12px}
+:root[data-ui-style="spotify"] .queue-tools .icon-btn{border-radius:50%}
+:root[data-ui-style="youtube"] .discover-genres{overflow-x:auto;flex-wrap:nowrap;padding-bottom:8px;scrollbar-width:none}.discover-genres .chip{flex:none}
+:root[data-ui-style="youtube"] .queue-page .row{border-radius:14px}
+:root[data-ui-style="apple"] .library-page .row{border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:12px 4px}
+:root[data-ui-style="apple"] .playlist-management .row{border-radius:14px}
+:root[data-ui-style="apple"] .bottom-in{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+:root[data-ui-style="apple"] .bottom-controls{gap:10px}
+:root[data-ui-style="apple"] .bottom-controls .big{width:44px;height:44px}
+:root[data-ui-style="spotify"] .bottom-in{max-width:none;padding:10px 22px}
+:root[data-ui-style="youtube"] .bottom-track img{border-radius:50%}
+:root[data-ui-style="youtube"] .bottom-in{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+@media(max-width:850px){:root[data-ui-style="apple"] .bottom-in,:root[data-ui-style="youtube"] .bottom-in{grid-template-columns:minmax(0,1fr) auto}:root[data-ui-style="apple"] .bottom-controls{gap:5px}}
+
+.preset-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.preset-card{display:grid;grid-template-columns:74px minmax(0,1fr);align-items:center;column-gap:10px;text-align:left;padding:9px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025);color:var(--text)}.preset-card.selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.preset-card b,.preset-card small{grid-column:2}.preset-card b{font-size:11px}.preset-card small{font-size:9px;color:var(--muted);margin-top:3px}.preset-preview{grid-row:1/3;width:74px;height:45px;border-radius:7px;background:#17171b;display:flex;gap:3px;align-items:end;padding:5px}.preset-preview i{display:block;flex:1;height:60%;border-radius:3px;background:var(--accent);opacity:.75}.preset-preview i:nth-child(2){height:85%}.preset-preview i:nth-child(3){height:45%}.preset-preview-spotify{background:#121212}.preset-preview-spotify i{background:#1ed760}.preset-preview-youtube{background:#171216}.preset-preview-youtube i{background:#ff0033}.preset-preview-apple{background:#171216}.preset-preview-apple i{background:#fa233b}@media(max-width:560px){.preset-gallery{grid-template-columns:1fr}}
